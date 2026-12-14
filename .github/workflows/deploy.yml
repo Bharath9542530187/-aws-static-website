@@ -19,9 +19,10 @@ jobs:
           aws-region: ${{ secrets.AWS_REGION }}
 
 
-      - name: Sync files to S3
+       - name: Sync files to S3
         run: |
           aws s3 sync . s3://aws-static-website-yourname-123 \
             --delete \
             --exclude ".git/*" \
-            --exclude ".github/*"
+            --exclude ".github/*" \
+            --exclude "README.md"
